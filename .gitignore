@@ -1,0 +1,17 @@
+# Logs
+*.log
+
+# Variables sensibles
+.env
+
+# Archivos del sistema
+.DS_Store
+
+# Docker
+db_data/
+
+# Node (por si acaso)
+node_modules/
+
+# Archivos temporales
+*.swp

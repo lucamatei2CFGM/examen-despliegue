@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+
+  db:
+    image: mariadb:11
+    container_name: examenAsignaturas_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: examen_db
+      MYSQL_USER: examenuser
+      MYSQL_PASSWORD: examenpass
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - red_interna
+
+  web:
+    build: ./docker/web
+    container_name: examenAsignaturas_web
+    restart: always
+    ports:
+      - "80:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: examen_db
+      DB_USER: examenuser
+      DB_PASS: examenpass
+    volumes:
+      - ./src:/var/www/html
+    depends_on:
+      - db
+    networks:
+      - red_interna
+
+volumes:
+  db_data:
+
+networks:
+  red_interna:
+
